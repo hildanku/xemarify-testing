@@ -1,0 +1,41 @@
+variable "do_token" {
+  description = "DigitalOcean API token"
+  type        = string
+  sensitive   = true
+}
+
+variable "project_name" {
+  description = "Name of the project"
+  type        = string
+  default     = "xemarify"
+}
+
+variable "ssh_public_key_path" {
+  description = "Path to the SSH public key"
+  type        = string
+  default     = "~/.ssh/id_ed25519.pub"
+}
+
+variable "region" {
+  description = "DigitalOcean region"
+  type        = string
+  default     = "sgp1"
+}
+
+variable "k6_runner_size" {
+  description = "K6 load test runner droplet size"
+  type        = string
+  default     = "s-1vcpu-1gb"
+}
+
+variable "droplet_image" {
+  description = "Droplet image"
+  type        = string
+  default     = "ubuntu-22-04-x64"
+}
+
+variable "ssh_allowed_ips" {
+  description = "IP addresses allowed to SSH"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
