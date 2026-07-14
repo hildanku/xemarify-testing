@@ -5,27 +5,21 @@ variable "do_token" {
 }
 
 variable "project_name" {
-  description = "Name of the project"
+  description = "Project name prefix for all resources"
   type        = string
   default     = "xemarify"
 }
 
 variable "ssh_public_key_path" {
-  description = "Path to the SSH public key"
+  description = "Path to SSH public key"
   type        = string
-  default     = "~/.ssh/id_ed25519.pub"
+  default     = "~/.ssh/id_rsa.pub"
 }
 
 variable "region" {
   description = "DigitalOcean region"
   type        = string
   default     = "sgp1"
-}
-
-variable "k6_runner_size" {
-  description = "K6 load test runner droplet size"
-  type        = string
-  default     = "s-1vcpu-1gb"
 }
 
 variable "droplet_image" {
@@ -35,7 +29,19 @@ variable "droplet_image" {
 }
 
 variable "ssh_allowed_ips" {
-  description = "IP addresses allowed to SSH"
+  description = "IPs allowed to SSH"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "api_allowed_ips" {
+  description = "IPs allowed to access API endpoints"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "web_allowed_ips" {
+  description = "IPs allowed to access web interfaces"
   type        = list(string)
   default     = ["0.0.0.0/0"]
 }

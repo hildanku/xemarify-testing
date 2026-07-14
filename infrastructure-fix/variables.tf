@@ -23,21 +23,9 @@ variable "region" {
 }
 
 variable "app_server_size" {
-  description = "App server droplet size"
+  description = "Manager/SIEM server droplet size (2 vCPU, 4GB RAM)"
   type        = string
-  default     = "s-1vcpu-1gb"
-}
-
-variable "agent_size" {
-  description = "Agent droplet size"
-  type        = string
-  default     = "s-1vcpu-512mb-10gb"
-}
-
-variable "agent_count" {
-  description = "Number of agent VMs"
-  type        = number
-  default     = 2
+  default     = "s-2vcpu-4gb"
 }
 
 variable "droplet_image" {
@@ -53,13 +41,13 @@ variable "ssh_allowed_ips" {
 }
 
 variable "api_allowed_ips" {
-  description = "IP addresses allowed to access the API"
+  description = "IP addresses allowed to access API endpoints"
   type        = list(string)
   default     = ["0.0.0.0/0"]
 }
 
 variable "web_allowed_ips" {
-  description = "IP addresses allowed to access the web interface"
+  description = "IP addresses allowed to access web interfaces"
   type        = list(string)
   default     = ["0.0.0.0/0"]
 }

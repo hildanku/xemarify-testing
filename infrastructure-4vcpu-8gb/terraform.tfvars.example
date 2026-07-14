@@ -1,9 +1,0 @@
-do_token              = "your_digitalocean_api_token"
-project_name          = "xemarify"
-ssh_public_key_path   = "~/.ssh/id_rsa.pub"
-region                = "sgp1"
-app_server_size       = "s-4vcpu-8gb"
-droplet_image         = "ubuntu-22-04-x64"
-ssh_allowed_ips       = ["0.0.0.0/0"]
-api_allowed_ips       = ["0.0.0.0/0"]
-web_allowed_ips       = ["0.0.0.0/0"]

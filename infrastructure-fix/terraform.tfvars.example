@@ -10,14 +10,8 @@ ssh_public_key_path = "~/.ssh/id_rsa.pub"
 # Region (sgp1 = Singapore)
 region = "sgp1"
 
-# App server size (1 vCPU, 1GB RAM)
-app_server_size = "s-1vcpu-1gb"
-
-# Agent size (1 vCPU, 512MB RAM)
-agent_size = "s-1vcpu-512mb-10gb"
-
-# Number of agent VMs
-agent_count = 2
+# Manager/SIEM server size (2 vCPU, 4GB RAM)
+app_server_size = "s-2vcpu-4gb"
 
 # Droplet image
 droplet_image = "ubuntu-22-04-x64"
@@ -25,8 +19,13 @@ droplet_image = "ubuntu-22-04-x64"
 # IP addresses allowed to SSH (restrict for security)
 ssh_allowed_ips = ["0.0.0.0/0"]
 
-# IP addresses allowed to access the API
+# IP addresses allowed to access API endpoints
 api_allowed_ips = ["0.0.0.0/0"]
 
-# IP addresses allowed to access the web interface
+# IP addresses allowed to access web interfaces
 web_allowed_ips = ["0.0.0.0/0"]
+
+# K6 runner config
+k6_runner_enabled = true
+k6_runner_size    = "s-1vcpu-1gb"
+k6_runner_region  = ""

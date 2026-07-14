@@ -1,0 +1,10 @@
+# Secrets — NEVER commit
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Output files (may contain IPs)
+output.*
+*.outputs.tf

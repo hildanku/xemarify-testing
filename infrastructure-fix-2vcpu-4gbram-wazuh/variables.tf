@@ -22,10 +22,10 @@ variable "region" {
   default     = "sgp1"
 }
 
-variable "app_server_size" {
-  description = "App server droplet size (4 vCPU, 8GB RAM for Wazuh minimum)"
+variable "wazuh_manager_size" {
+  description = "Wazuh manager droplet size (2 vCPU, 4GB RAM — Wazuh minimum requirement)"
   type        = string
-  default     = "s-4vcpu-8gb"
+  default     = "s-2vcpu-4gb"
 }
 
 variable "droplet_image" {
